@@ -63,14 +63,17 @@ also attack directly (otherwise a funny viral post full of "lmao" would be flagg
 Public figure = verified, 50k+ followers, a bio naming a public office, or
 `labeler-inputs/pile-on/public-figures.csv`.
 
-## Results (data.csv, replay mode)
+## Results (data.csv with human-reviewed labels, 260 rows, replay mode)
 
-| | potential-pile-on (4 posts) | pile-on-reply (16 replies) | all labels |
+| | potential-pile-on (5 posts) | pile-on-reply (17 replies) | all labels |
 |---|---|---|---|
-| **Main: local NLI + rules (default)** | P 1.00 / R 1.00 | P 1.00 / R 0.625 (10/16) | P 1.00 / R 0.70 / FPR 0% |
-| Opt-in: Claude (`--stage2 llm`) | P 1.00 / R 1.00 | P 1.00 / R 0.875 (14/16) | P 1.00 / R 0.90 / FPR 0% |
+| **Main: local NLI + rules (default)** | P 1.00 / R 0.60 (3/5) | P 1.00 / R 0.47 (8/17) | P 1.00 / R 0.50 / FPR 0% |
+| Opt-in: Claude (`--stage2 llm`)* | P 1.00 / R 0.80 (4/5) | P 0.93 / R 0.76 (13/17) | — |
 
-Source: `results/metrics.json` (main) and `results/llm/metrics_llm.json` (Claude).
+Source: `results/metrics.json` (main). *Claude was run on an earlier recording of the threads
+(`results/llm/`, scored against the draft labels there); the numbers above rescore those
+predictions with the reviewed labels. It was not rerun on the current recording, so it is not a
+like-for-like comparison. Draft-label results: `results/old_2026-11-28_draft/`.
 
 The default stays the local model: Claude needs an Anthropic API key (unless its answers are already in
 `fixtures/llm/`) and sends post and reply text to Anthropic's API.

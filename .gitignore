@@ -14,6 +14,7 @@ annotation_sheet2.csv
 
 # real Bluesky data (handles, replies): shared privately, not in the public repo
 data.csv
+data_draft.csv
 fixtures/
 results/**/predictions.csv
 harassment_candidates.json

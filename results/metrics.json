@@ -1,39 +1,39 @@
 {
-  "n_scored": 264,
-  "exact_match_accuracy": 0.9773,
+  "n_scored": 260,
+  "exact_match_accuracy": 0.9577,
   "any_label": {
-    "tp": 14,
+    "tp": 11,
     "fp": 0,
-    "fn": 6,
-    "tn": 244,
+    "fn": 11,
+    "tn": 238,
     "precision": 1.0,
-    "recall": 0.7,
-    "f1": 0.8235,
+    "recall": 0.5,
+    "f1": 0.6667,
     "false_positive_rate": 0.0,
-    "accuracy": 0.9773
+    "accuracy": 0.9577
   },
   "per_label": {
     "potential-pile-on": {
-      "tp": 4,
+      "tp": 3,
       "fp": 0,
-      "fn": 0,
-      "tn": 260,
+      "fn": 2,
+      "tn": 255,
       "precision": 1.0,
-      "recall": 1.0,
-      "f1": 1.0,
+      "recall": 0.6,
+      "f1": 0.75,
       "false_positive_rate": 0.0,
-      "accuracy": 1.0
+      "accuracy": 0.9923
     },
     "pile-on-reply": {
-      "tp": 10,
+      "tp": 8,
       "fp": 0,
-      "fn": 6,
-      "tn": 248,
+      "fn": 9,
+      "tn": 243,
       "precision": 1.0,
-      "recall": 0.625,
-      "f1": 0.7692,
+      "recall": 0.4706,
+      "f1": 0.64,
       "false_positive_rate": 0.0,
-      "accuracy": 0.9773
+      "accuracy": 0.9654
     }
   },
   "per_case_type": {
@@ -44,31 +44,31 @@
       "false_negatives": 0
     },
     "clear_pile_on": {
-      "n": 4,
-      "exact_match_accuracy": 1.0,
+      "n": 5,
+      "exact_match_accuracy": 0.6,
       "false_positives": 0,
-      "false_negatives": 0
+      "false_negatives": 2
     },
     "heated_disagreement": {
-      "n": 2,
+      "n": 1,
       "exact_match_accuracy": 1.0,
       "false_positives": 0,
       "false_negatives": 0
     },
     "participant_attack": {
-      "n": 12,
-      "exact_match_accuracy": 0.75,
+      "n": 13,
+      "exact_match_accuracy": 0.5385,
       "false_positives": 0,
-      "false_negatives": 3
+      "false_negatives": 6
     },
     "participant_attack_no_pileon": {
-      "n": 10,
+      "n": 5,
       "exact_match_accuracy": 1.0,
       "false_positives": 0,
       "false_negatives": 0
     },
     "participant_critique": {
-      "n": 29,
+      "n": 30,
       "exact_match_accuracy": 1.0,
       "false_positives": 0,
       "false_negatives": 0
@@ -122,7 +122,7 @@
       "false_negatives": 0
     },
     "public_official_backlash": {
-      "n": 3,
+      "n": 2,
       "exact_match_accuracy": 1.0,
       "false_positives": 0,
       "false_negatives": 0
@@ -160,12 +160,12 @@
   },
   "cost": {
     "stage2_backend": "nli:MoritzLaurer/deberta-v3-base-zeroshot-v2.0",
-    "posts": 264,
+    "posts": 260,
     "latency_s": {
-      "mean": 0.776,
+      "mean": 0.706,
       "median": 0.0,
-      "p95": 5.358,
-      "max": 26.849
+      "p95": 4.991,
+      "max": 25.683
     },
     "api_calls": {
       "total": 0,
@@ -175,8 +175,8 @@
       "total": 0.0,
       "mean_per_post": 0.0
     },
-    "stage2_items_classified": 1380,
-    "peak_memory_mb": 568.6,
+    "stage2_items_classified": 1374,
+    "peak_memory_mb": 978.8,
     "errors": 0
   },
   "thresholds": {

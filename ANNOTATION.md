@@ -20,9 +20,13 @@ agreement rule. This file is that record.
 
 | | Rows | Positive |
 |---|---|---|
-| Target posts | 24 | 4 `potential-pile-on` |
-| Replies / quotes | 240 | 16 `pile-on-reply` |
-| **Total** | **264** | **20** |
+| | Collected | Scored (after review) | Positive (after review) |
+|---|---|---|---|
+| Target posts | 24 | 23 | 5 `potential-pile-on` |
+| Replies / quotes | 240 | 237 | 17 `pile-on-reply` |
+| **Total** | **264** | **260** | **22** |
+
+`data.csv` holds the reviewed labels (see §3); the original draft labels are in `data_draft.csv`.
 
 ## 2. Rubric
 
@@ -65,8 +69,9 @@ for (H3): Sean Woodcock and Kai Ryssdal → human review, no public label.
    `participant_attack_no_pileon` replies, and one criticism reply per pile-on thread. The other
    205 rows (all drafted negatives) were not re-reviewed. Each item was confirmed or changed
    against the rubric; 8 labels differ from the draft (t03 target and 2 replies became positive,
-   t04 target and 3 replies became `uncertain`, 1 t16 reply became `[]`). `results/metrics.json`
-   is scored on the draft labels in `data.csv`. Summary: `member_b/results/review/real_agreement.md`.
+   t04 target and 3 replies became `uncertain`, 1 t16 reply became `[]`). `data.csv` has these
+   changes; the 4 `uncertain` rows were removed, so 260 rows are scored. Summary:
+   `member_b/results/review/real_agreement.md`.
 3. **Agreement rule.** The reviewer's decision is final. Agreement with the AI draft was 92% on
    target posts (Cohen's κ 0.76, n = 24) and 83% on replies (κ 0.69, n = 35).
 4. **Blind to the labeler.** Annotation used only the post texts; the labeler's predictions were not
@@ -74,7 +79,7 @@ for (H3): Sean Woodcock and Kai Ryssdal → human review, no public label.
 
 ## 4. Known limitations of the data
 
-- **Few positive targets (4).** One more or fewer hit moves target recall by 25 points.
+- **Few positive targets (5).** One more or fewer hit moves target recall by 20 points.
 - **Selection bias.** Positives come from a discovery script built on the same signals the labeler
   uses, and negatives were chosen as hard cases, so the set is not a random sample of Bluesky.
 - **Same data for tuning and testing.** Thresholds v2 and v3 were chosen on this set; reported
