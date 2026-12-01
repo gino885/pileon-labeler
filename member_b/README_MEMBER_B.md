@@ -62,7 +62,7 @@ python evaluation/benchmark.py --predictor member_a
 
 ## Status
 Done: dataset (synthetic), schema, rubric, collector (live-tested), annotation tooling, evaluation, baselines, reference, benchmark, error analysis, tests, docs.
-Waiting on: **two human annotators** for both review sheets; Member A's real-data `fixtures/` + `predictions.csv` (to reproduce their development-set numbers); a live cost run of current v4; a teammate with Bluesky credentials for candidate collection.
+Waiting on: **two human annotators** for both review sheets; a teammate with Bluesky credentials for candidate collection.
 
 ## Member A's labeler: audit (v3, v4) and independent held-out run (updated 2026-11-28)
 Member A's files (`member A/` = v3 hand-off; `pileon-labeler/` = v4 repository) are read-only and are never modified. Tests hash every one of them before and after.

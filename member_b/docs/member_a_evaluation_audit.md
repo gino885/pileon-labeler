@@ -1,5 +1,7 @@
 # Audit of Member A's evaluation (Member B, 2026-11-28)
 
+> **Update 2026-12-01:** this page audits the **draft labels (264 rows)** and is kept as a historical record. The current real-set numbers use the human-reviewed `data.csv` (260 rows) and Member A's per-row predictions: v4 NLI 3/5 pile-on posts, 8/17 attacking replies, 0 false positives; v4 Claude 4/5, 13/17, 1 FP (earlier recording). A full live run of v4 (2026-11-29) replaced the 40-row live run discussed here. See `docs/final_evaluation_summary.md` §5 and §8.
+
 **Inputs audited:**
 - **v3 (first hand-off):** `member A/README.md`, `ANNOTATION.md`, `data.csv`, `metrics.json` (unmodified). Covered in §1–§6.
 - **v4 (updated hand-off):** Member A's repository `pileon-labeler/`. It contains the source (`policy_proposal_labeler.py`, `pileon/`, `test_policy_labeler.py`), tests, a 19-row synthetic fixture set and `results/` (`metrics.json`, `sweep.csv`, `live_cost/metrics.json`, `llm/metrics_llm.json`, `llm/sweep_llm.csv`). Covered in §0. Nothing under `pileon-labeler/` or `member A/` was modified.

@@ -1,7 +1,7 @@
 # Member A labeler: error analysis (superseded)
 
 **The current error analysis is [`docs/independent_error_analysis.md`](independent_error_analysis.md).** It covers v4, the current labeler:
-- v4 on the development set (Member A's 264 rows);
+- v4 on the development set (Member A's rows; current numbers use the 260 human-reviewed rows, see `docs/final_evaluation_summary.md` §5);
 - v4 run by Member B on the independent synthetic held-out set.
 
 This page keeps only the **v3 history**, so earlier statements can be traced. Do not cite these v3 numbers as the current labeler's performance.

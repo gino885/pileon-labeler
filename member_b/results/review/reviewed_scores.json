@@ -1,0 +1,158 @@
+{
+  "note": "Human-reviewed labels from data.csv (260 rows; 4 uncertain rows removed). v4 rows use the actual per-row predictions. v4 Claude predictions come from an earlier recording of the threads and were not rerun on the current one.",
+  "n_rows": 260,
+  "v4_nli": {
+    "target": {
+      "tp": 3,
+      "fp": 0,
+      "fn": 2,
+      "tn": 18,
+      "precision": 1.0,
+      "recall": 0.6,
+      "precision_ci95": [
+        0.4385,
+        1.0
+      ],
+      "recall_ci95": [
+        0.2307,
+        0.8824
+      ]
+    },
+    "reply": {
+      "tp": 8,
+      "fp": 0,
+      "fn": 9,
+      "tn": 220,
+      "precision": 1.0,
+      "recall": 0.4706,
+      "precision_ci95": [
+        0.6756,
+        1.0
+      ],
+      "recall_ci95": [
+        0.2616,
+        0.6904
+      ]
+    },
+    "any_label": {
+      "tp": 11,
+      "fp": 0,
+      "fn": 11,
+      "tn": 238,
+      "precision": 1.0,
+      "recall": 0.5,
+      "precision_ci95": [
+        0.7412,
+        1.0
+      ],
+      "recall_ci95": [
+        0.3072,
+        0.6928
+      ]
+    }
+  },
+  "v4_llm": {
+    "target": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 1,
+      "tn": 18,
+      "precision": 1.0,
+      "recall": 0.8,
+      "precision_ci95": [
+        0.5101,
+        1.0
+      ],
+      "recall_ci95": [
+        0.3755,
+        0.9638
+      ]
+    },
+    "reply": {
+      "tp": 13,
+      "fp": 1,
+      "fn": 4,
+      "tn": 219,
+      "precision": 0.9286,
+      "recall": 0.7647,
+      "precision_ci95": [
+        0.6853,
+        0.9873
+      ],
+      "recall_ci95": [
+        0.5274,
+        0.9045
+      ]
+    },
+    "any_label": {
+      "tp": 17,
+      "fp": 1,
+      "fn": 5,
+      "tn": 237,
+      "precision": 0.9444,
+      "recall": 0.7727,
+      "precision_ci95": [
+        0.7424,
+        0.9901
+      ],
+      "recall_ci95": [
+        0.5656,
+        0.8988
+      ]
+    }
+  },
+  "v3_deduced_range": [
+    {
+      "target": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 2,
+        "tn": 18,
+        "precision": 1.0,
+        "recall": 0.6,
+        "recall_ci95": [
+          0.2307,
+          0.8824
+        ]
+      },
+      "reply": {
+        "tp": 4,
+        "fp": 3,
+        "fn": 13,
+        "tn": 217,
+        "precision": 0.5714,
+        "recall": 0.2353,
+        "recall_ci95": [
+          0.0955,
+          0.4726
+        ]
+      }
+    },
+    {
+      "target": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 2,
+        "tn": 18,
+        "precision": 1.0,
+        "recall": 0.6,
+        "recall_ci95": [
+          0.2307,
+          0.8824
+        ]
+      },
+      "reply": {
+        "tp": 3,
+        "fp": 4,
+        "fn": 14,
+        "tn": 216,
+        "precision": 0.4286,
+        "recall": 0.1765,
+        "recall_ci95": [
+          0.0619,
+          0.4103
+        ]
+      }
+    }
+  ]
+}

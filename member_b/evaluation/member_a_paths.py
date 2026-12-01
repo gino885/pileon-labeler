@@ -38,7 +38,14 @@ A_ROOT = _labeler_dir()
 V3_DIR = _v3_dir()
 V3_METRICS = V3_DIR / "metrics.json"
 # both copies are byte-identical; prefer the v3 copy when present
-REAL_DATA = next((p for p in (V3_DIR / "data.csv", A_ROOT / "data.csv") if p.exists()), A_ROOT / "data.csv")
+# The audit, review-sheet and merge scripts work on the DRAFT labels (264 rows). Since 2026-12-01 Member A's
+# data.csv holds the human-reviewed labels (260 rows) and the draft is kept as data_draft.csv.
+REAL_DATA = next((p for p in (V3_DIR / "data.csv", A_ROOT / "data_draft.csv", A_ROOT / "data.csv") if p.exists()),
+                 A_ROOT / "data.csv")
+REVIEWED_DATA = A_ROOT / "data.csv"
+# Member A's draft-label runs (what the audit verifies); results/metrics.json is now scored with reviewed labels.
+DRAFT_RESULTS = A_ROOT / "results" / "old_2026-11-28_draft"
+OLD_LIVE_RUN = A_ROOT / "results" / "live_cost_old_2026-11-27"
 
 
 def display(path: Path) -> str:

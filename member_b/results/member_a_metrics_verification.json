@@ -453,7 +453,7 @@
     },
     "v4_nli": {
       "label": "v4 local NLI (current default)",
-      "source": "pileon-labeler/results/metrics.json",
+      "source": "pileon-labeler/results/old_2026-11-28_draft/metrics.json",
       "what": "pileon-labeler commit 2519c39; replay mode; local NLI + rules",
       "all_checks_passed": true,
       "checks": [
@@ -1271,7 +1271,7 @@
     }
   },
   "live_cost_run": {
-    "file": "pileon-labeler/results/live_cost/metrics.json",
+    "file": "pileon-labeler/results/live_cost_old_2026-11-27/metrics.json",
     "all_checks_passed": true,
     "checks": [
       {

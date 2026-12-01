@@ -18,8 +18,6 @@ agreement rule. This file is that record.
    (seed 0) of 10 to 15 of its replies and quotes, and recorded every API response as a fixture so
    the evaluation can be replayed offline.
 
-| | Rows | Positive |
-|---|---|---|
 | | Collected | Scored (after review) | Positive (after review) |
 |---|---|---|---|
 | Target posts | 24 | 23 | 5 `potential-pile-on` |

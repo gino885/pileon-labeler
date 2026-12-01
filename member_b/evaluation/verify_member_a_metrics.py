@@ -28,7 +28,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "evaluation"))
 from metrics import wilson  # noqa: E402
 
-from member_a_paths import A_ROOT, REAL_DATA, V3_METRICS, display  # noqa: E402
+from member_a_paths import A_ROOT, DRAFT_RESULTS, OLD_LIVE_RUN, REAL_DATA, V3_METRICS, display  # noqa: E402
 
 DATA = REAL_DATA
 OUT = ROOT / "results"
@@ -74,7 +74,8 @@ VERSIONS = {
     # key: (label, metrics file, what it is)
     "v3": ("v3 (first hand-off, historical)", V3_METRICS,
            "earlier iteration; replay mode; local NLI"),
-    "v4_nli": ("v4 local NLI (current default)", A_ROOT / "results" / "metrics.json",
+    "v4_nli": ("v4 local NLI (current default)",
+               next(p for p in (DRAFT_RESULTS / "metrics.json", A_ROOT / "results" / "metrics.json") if p.exists()),
                "pileon-labeler commit 2519c39; replay mode; local NLI + rules"),
     "v4_llm": ("v4 Claude stage 2 (opt-in)", A_ROOT / "results" / "llm" / "metrics_llm.json",
                "pileon-labeler commit 2519c39; replay mode; Claude answers served from an unshared cache"),
@@ -177,7 +178,8 @@ def verify_version(key: str, m: dict, d: pd.DataFrame) -> dict:
 
 
 def verify_live(d: pd.DataFrame, v4: dict) -> dict:
-    path = A_ROOT / "results" / "live_cost" / "metrics.json"
+    path = next((p for p in (OLD_LIVE_RUN / "metrics.json", A_ROOT / "results" / "live_cost" / "metrics.json")
+                 if p.exists()), OLD_LIVE_RUN / "metrics.json")
     if not path.exists():
         return {"status": "not provided"}
     m = json.loads(path.read_text())
@@ -189,7 +191,7 @@ def verify_live(d: pd.DataFrame, v4: dict) -> dict:
     checks.append({"check": "live per_case_type n == first n_scored rows of data.csv", "ok": comp_ok})
     v4_fp = v4["overall_any_label"]["fp"]
     return {
-        "file": "pileon-labeler/results/live_cost/metrics.json",
+        "file": display(path),
         "all_checks_passed": all(c["ok"] for c in checks), "checks": checks,
         "rows_covered": m["n_scored"], "rows_are_first_n_of_data_csv": comp_ok,
         "positives_covered": {"targets": int(((first.role == "target") & first.pos).sum()),
@@ -208,7 +210,7 @@ def main():
     d = pd.read_csv(DATA, dtype=str, keep_default_na=False)
     d["thread_id"] = (d.role == "target").cumsum()
     d["pos"] = d.Labels != "[]"
-    a_data = A_ROOT / "data.csv"
+    a_data = A_ROOT / "data_draft.csv" if (A_ROOT / "data_draft.csv").exists() else A_ROOT / "data.csv"
     same_data = a_data.exists() and a_data.read_bytes() == DATA.read_bytes()
 
     versions = {}

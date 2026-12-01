@@ -68,12 +68,17 @@ Public figure = verified, 50k+ followers, a bio naming a public office, or
 | | potential-pile-on (5 posts) | pile-on-reply (17 replies) | all labels |
 |---|---|---|---|
 | **Main: local NLI + rules (default)** | P 1.00 / R 0.60 (3/5) | P 1.00 / R 0.47 (8/17) | P 1.00 / R 0.50 / FPR 0% |
-| Opt-in: Claude (`--stage2 llm`)* | P 1.00 / R 0.80 (4/5) | P 0.93 / R 0.76 (13/17) | — |
+| Opt-in: Claude (`--stage2 llm`)* | P 1.00 / R 0.80 (4/5) | P 0.93 / R 0.76 (13/17) | P 0.94 / R 0.77 / FPR 0.4% |
 
-Source: `results/metrics.json` (main). *Claude was run on an earlier recording of the threads
-(`results/llm/`, scored against the draft labels there); the numbers above rescore those
-predictions with the reviewed labels. It was not rerun on the current recording, so it is not a
-like-for-like comparison. Draft-label results: `results/old_2026-11-28_draft/`.
+Source: `results/metrics.json` (main) and `results/llm/metrics_llm_reviewed.json` (Claude).
+*Claude was run on an earlier recording of the threads; `results/llm/metrics_llm.json` scores it
+against the draft labels (264 rows), and `metrics_llm_reviewed.json` rescores the same predictions
+with the reviewed labels (260 rows). It was not rerun on the current recording (2026-11-29), so it
+is not a like-for-like comparison. Draft-label results: `results/old_2026-11-28_draft/`.
+
+**Cost (live run of v4, all rows, 2026-11-29, `results/live_cost/`):** median 0.51 s per post
+(mean 1.8 s, p95 12.0 s), 5.3 Bluesky API calls and ~240 KB per post, 1,374 NLI items, peak
+memory ~605 MB, 0 paid API calls. Its predictions are identical to the replay run on every row.
 
 The default stays the local model: Claude needs an Anthropic API key (unless its answers are already in
 `fixtures/llm/`) and sends post and reply text to Anthropic's API.
@@ -107,7 +112,7 @@ The default stays the local model: Claude needs an Anthropic API key (unless its
 | `demo.py` | Prints a readable explanation of the decision for each URL, with handles redacted. |
 | `fixtures/` | Recorded API responses, so all results can be reproduced offline with `--mode replay`. |
 | `results/` | Output of the evaluation on `data.csv` in replay mode: `predictions.csv`, `metrics.json`, `sweep.csv`. |
-| `results/live_cost/` | Same evaluation run against the live API, used for the cost numbers (latency, API calls, KB). |
+| `results/live_cost/` | Same evaluation run against the live API (2026-11-29, all rows; this run recorded the current `fixtures/`), used for the cost numbers (latency, API calls, KB). Scored with the reviewed labels. |
 
 **Tests**
 

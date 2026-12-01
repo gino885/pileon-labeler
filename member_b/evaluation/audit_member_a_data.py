@@ -201,7 +201,7 @@ def main():
     # Member A's repository copy (pileon-labeler/) must be the same ground truth we audit
     import hashlib
     copies = {}
-    for p in (V3_DIR / "data.csv", A_ROOT / "data.csv"):
+    for p in (V3_DIR / "data.csv", A_ROOT / "data_draft.csv" if (A_ROOT / "data_draft.csv").exists() else A_ROOT / "data.csv"):
         if p.exists():
             copies[display(p)] = hashlib.sha256(p.read_bytes()).hexdigest()
     audit = {

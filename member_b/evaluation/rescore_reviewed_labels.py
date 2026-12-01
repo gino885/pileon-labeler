@@ -10,6 +10,10 @@ prediction cannot be deduced is reported as a range (best / worst case). Reviewe
 Synthetic held-out: scenario predictions are known exactly (results/metrics/*_heldout_predictions.csv).
 
 Output: results/review/rescored_with_reviewed_labels.json (counts only, no post text).
+
+Superseded for the real set by score_reviewed_predictions.py, which uses the actual per-row predictions. This script
+is kept for the v3 range and the synthetic held-out re-score. It reads the DRAFT-label v4 runs (264 rows), because
+results/metrics.json in Member A's repo is now scored with the reviewed labels.
 """
 from __future__ import annotations
 
@@ -26,7 +30,7 @@ from member_a_paths import A_ROOT, V3_METRICS  # noqa: E402
 from metrics import wilson  # noqa: E402
 
 REVIEW = ROOT / "results" / "review"
-VERSIONS = {"v3": V3_METRICS, "v4_nli": A_ROOT / "results" / "metrics.json",
+VERSIONS = {"v3": V3_METRICS, "v4_nli": A_ROOT / "results" / "old_2026-11-28_draft" / "metrics.json",
             "v4_llm": A_ROOT / "results" / "llm" / "metrics_llm.json"}
 POS = {"potential-pile-on", "pile-on-reply"}
 
@@ -155,7 +159,7 @@ def plot(real: dict):
                  "light segment = range where one row's prediction can't be deduced without predictions.csv; "
                  "whiskers = Wilson 95% CI", fontsize=7.2, color=INK, x=0.02, ha="left")
     fig.tight_layout(rect=(0, 0.07, 1, 0.92))
-    fig.savefig(ROOT / "results" / "figures" / "member_a_label_performance_reviewed.png")
+    fig.savefig(ROOT / "results" / "figures" / "member_a_label_performance_reviewed_deduced.png")
     plt.close(fig)
 
 

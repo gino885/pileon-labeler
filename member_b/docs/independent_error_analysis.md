@@ -81,6 +81,10 @@ So even if the volume gates were removed, about half of the directed attacks wou
 
 ## Part 2. Real data, development set (Member A's 264 rows) [M][D][INF]
 
+> **Update 2026-12-01:** this part analyses the **draft labels (264 rows)** and is kept as a historical record. The current real-set numbers use the human-reviewed `data.csv` (260 rows) and Member A's per-row predictions: v4 NLI 3/5 pile-on posts, 8/17 attacking replies, 0 false positives; v4 Claude 4/5, 13/17, 1 FP (earlier recording). A full live run of v4 (2026-11-29) replaced the 40-row live run discussed here. See `docs/final_evaluation_summary.md` §5 and §8.
+
+> With per-row predictions now available, v4's 9 missed replies under the reviewed labels are: 4 under the two pile-on threads sent to review (t03, t16), 4 classified as critique and 1 as third-party inside labeled threads.
+
 *Real reply text is paraphrased here; IDs like A-t18-r01 point to rows in the private review sheet (`results/member_a_annotation_review_queue.csv`, not in the public repo).*
 
 Member A tuned v4 on these same 24 conversations, so everything in Part 2 is **in-sample**. `predictions.csv` is not available, so per-row explanations are **[INF]**.

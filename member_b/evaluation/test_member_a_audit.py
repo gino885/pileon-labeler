@@ -90,7 +90,8 @@ def test_version_sources_not_mixed(outputs):
     vs = outputs["verif"]["versions"]
     assert vs["v3"]["source"].endswith("metrics.json") and "results" not in vs["v3"]["source"]
     if "source" in vs.get("v4_nli", {}):
-        assert vs["v4_nli"]["source"] == "pileon-labeler/results/metrics.json"
+        assert vs["v4_nli"]["source"] in ("pileon-labeler/results/metrics.json",
+                                          "pileon-labeler/results/old_2026-11-28_draft/metrics.json")
         assert "llm" in vs["v4_llm"]["source"]
 
 
