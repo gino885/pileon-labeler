@@ -1,8 +1,7 @@
 # How data.csv was collected and labeled
 
 The A3 spec asks teams that annotate their own ground truth to document the rubric and the
-agreement rule. This file is that record. Items marked **[team: confirm]** describe the review
-step and must match what the team actually did before submission.
+agreement rule. This file is that record.
 
 ## 1. Collection
 
@@ -61,10 +60,15 @@ for (H3): Sean Woodcock and Kai Ryssdal → human review, no public label.
 
 1. **Draft.** Labels and case types were drafted with AI assistance (Claude), applying the rubric
    above row by row. Uncertain rows were marked `BORDERLINE` in `notes` (7 rows).
-2. **Review.** **[team: confirm]** Team members reviewed every draft label, focusing on the
-   BORDERLINE rows, and changed any they disagreed with.
-3. **Agreement rule.** **[team: fill in, e.g. "two reviewers; disagreements discussed until
-   consensus" or "single reviewer"]**
+2. **Review (2026-11-29).** One team member reviewed a priority set of **59 of 264 rows**: all 24 target
+   posts, all 16 drafted `pile-on-reply` rows, all 5 BORDERLINE replies, the 10
+   `participant_attack_no_pileon` replies, and one criticism reply per pile-on thread. The other
+   205 rows (all drafted negatives) were not re-reviewed. Each item was confirmed or changed
+   against the rubric; 8 labels differ from the draft (t03 target and 2 replies became positive,
+   t04 target and 3 replies became `uncertain`, 1 t16 reply became `[]`). `results/metrics.json`
+   is scored on the draft labels in `data.csv`. Summary: `member_b/results/review/real_agreement.md`.
+3. **Agreement rule.** The reviewer's decision is final. Agreement with the AI draft was 92% on
+   target posts (Cohen's κ 0.76, n = 24) and 83% on replies (κ 0.69, n = 35).
 4. **Blind to the labeler.** Annotation used only the post texts; the labeler's predictions were not
    visible while labeling.
 
@@ -75,5 +79,4 @@ for (H3): Sean Woodcock and Kai Ryssdal → human review, no public label.
   uses, and negatives were chosen as hard cases, so the set is not a random sample of Bluesky.
 - **Same data for tuning and testing.** Thresholds v2 and v3 were chosen on this set; reported
   numbers are an upper bound. A fresh held-out set is the main next step.
-- **AI-drafted labels.** Drafts can carry the drafter's bias; the human review step is what makes
-  them ground truth.
+- **AI-drafted labels.** Drafts can carry the drafter's bias, and only 59 rows were re-reviewed.
